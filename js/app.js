@@ -9,6 +9,12 @@ const jobResults = document.getElementById("jobResults");
 
 const API_URL = "https://gujarat-yojana-api.kaushalnavapara.workers.dev/api/jobs/search";
 
+let allJobResults = [];
+let allJobSources = [];
+let visibleJobCount = 5;
+const JOBS_PER_PAGE = 5;
+
+
 async function loadSchemes() {
     try {
         const response = await fetch("data/schemes.json", {cache: "no-store"});
@@ -178,11 +184,23 @@ function setJobStatus(message, type = "") {
     status.className = "job-status " + type;
 }
 
-function renderJobs(jobs, sources) {
-    document.getElementById("jobResultCount").textContent =
-        jobs.length + " નોકરીઓ";
 
-    if (!jobs.length) {
+function renderJobs(jobs, sources) {
+    allJobResults = Array.isArray(jobs) ? jobs : [];
+    allJobSources = Array.isArray(sources) ? sources : [];
+    visibleJobCount = JOBS_PER_PAGE;
+    renderVisibleJobs();
+}
+
+function renderVisibleJobs() {
+    const totalJobs = allJobResults.length;
+    const visibleJobs = allJobResults.slice(0, visibleJobCount);
+
+    document.getElementById("jobResultCount").textContent = totalJobs
+        ? `${visibleJobs.length} / ${totalJobs} નોકરીઓ`
+        : "0 નોકરીઓ";
+
+    if (!totalJobs) {
         jobResults.innerHTML = `
             <div class="empty-state">
                 <span>🔎</span>
@@ -192,9 +210,10 @@ function renderJobs(jobs, sources) {
         return;
     }
 
-    jobResults.innerHTML = jobs.map(job => {
+    const cardsHTML = visibleJobs.map(job => {
         const officialUrl = safeUrl(job.apply_url);
         const sector = String(job.sector || "").toLowerCase();
+
         const sectorLabel = sector === "government"
             ? "સરકારી નોકરી"
             : sector === "private"
@@ -211,6 +230,7 @@ function renderJobs(jobs, sources) {
                     <span class="scheme-badge ${sector === "private" ? "private-badge" : ""}">
                         ${escapeHTML(sectorLabel)}
                     </span>
+
                     ${job.last_date ? `
                         <span class="deadline-badge">
                             છેલ્લી તારીખ: ${escapeHTML(job.last_date)}
@@ -235,8 +255,10 @@ function renderJobs(jobs, sources) {
                 <p class="description">${escapeHTML(job.description || "")}</p>
 
                 ${job.age_limit ? `
-                    <p class="job-extra"><strong>ઉંમર મર્યાદા:</strong> ${escapeHTML(job.age_limit)}</p>
-                ` : ""}
+                    <p class="job-extra">
+                        <strong>ઉંમર મર્યાદા:</strong>
+                        ${escapeHTML(job.age_limit)}
+                    </p>` : ""}
 
                 ${officialUrl ? `
                     <a class="apply-btn" href="${escapeHTML(officialUrl)}"
@@ -258,19 +280,43 @@ function renderJobs(jobs, sources) {
             </article>`;
     }).join("");
 
-    if (sources.length) {
-        const sourceSection = document.createElement("div");
-        sourceSection.className = "search-sources";
-        sourceSection.innerHTML = `
-            <h3>🔗 Gemini Search Sources</h3>
+    const remainingJobs = totalJobs - visibleJobs.length;
+
+    const loadMoreHTML = remainingJobs > 0 ? `
+        <div class="load-more-wrap">
+            <button type="button" class="load-more-btn" id="loadMoreJobsButton">
+                વધુ નોકરીઓ જુઓ (${Math.min(JOBS_PER_PAGE, remainingJobs)} વધુ) ↓
+            </button>
+            <span class="load-more-info">
+                હજુ ${remainingJobs} નોકરીઓ બાકી
+            </span>
+        </div>` : "";
+
+    const sourcesHTML = allJobSources.length ? `
+        <div class="search-sources">
+            <h3>🔗 શોધના સ્રોત</h3>
             <div class="source-links">
-                ${sources.map(source => `
-                    <a href="${escapeHTML(source.url)}" target="_blank"
-                        rel="noopener noreferrer">${escapeHTML(source.title || source.url)} ↗</a>
-                `).join("")}
+                ${allJobSources.map(source => {
+                    const url = safeUrl(source.url);
+
+                    return url ? `
+                        <a href="${escapeHTML(url)}" target="_blank"
+                            rel="noopener noreferrer">
+                            ${escapeHTML(source.title || url)} ↗
+                        </a>` : "";
+                }).join("")}
             </div>
-        `;
-        jobResults.appendChild(sourceSection);
+        </div>` : "";
+
+    jobResults.innerHTML = cardsHTML + loadMoreHTML + sourcesHTML;
+
+    const loadMoreButton = document.getElementById("loadMoreJobsButton");
+
+    if (loadMoreButton) {
+        loadMoreButton.addEventListener("click", () => {
+            visibleJobCount += JOBS_PER_PAGE;
+            renderVisibleJobs();
+        });
     }
 }
 
@@ -290,6 +336,9 @@ jobForm.addEventListener("submit", async event => {
 
     button.disabled = true;
     button.textContent = "શોધ ચાલુ છે...";
+    allJobResults = [];
+    allJobSources = [];
+    visibleJobCount = JOBS_PER_PAGE;
     jobResults.innerHTML = "";
     document.getElementById("jobResultCount").textContent = "શોધ ચાલુ છે";
 
@@ -357,6 +406,9 @@ jobForm.addEventListener("submit", async event => {
 
 jobForm.addEventListener("reset", () => {
     setTimeout(() => {
+        allJobResults = [];
+        allJobSources = [];
+        visibleJobCount = JOBS_PER_PAGE;
         jobResults.innerHTML = `
             <div class="empty-state">
                 <span>💼</span>

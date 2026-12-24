@@ -190,7 +190,8 @@ function buildSearchQuery(filters) {
     ].filter(Boolean).join(" ");
 }
 
-async function searchExa(filters, env) {
+
+async function searchExaQuery(query, env) {
     const response = await fetch("https://api.exa.ai/search", {
         method: "POST",
         headers: {
@@ -198,7 +199,7 @@ async function searchExa(filters, env) {
             "x-api-key": env.EXA_API_KEY
         },
         body: JSON.stringify({
-            query: buildSearchQuery(filters),
+            query,
             type: "auto",
             numResults: MAX_RESULTS,
             contents: {
@@ -211,7 +212,6 @@ async function searchExa(filters, env) {
 
     if (!response.ok) {
         const errorText = await response.text();
-
         throw new Error(
             `Exa API error (${response.status}): ${errorText.slice(0, 300)}`
         );
@@ -224,7 +224,6 @@ async function searchExa(filters, env) {
             typeof result.url === "string" &&
             result.url.startsWith("https://")
         )
-        .slice(0, MAX_RESULTS)
         .map(result => ({
             title: cleanText(result.title || "Untitled source", 200),
             url: result.url,
@@ -235,6 +234,50 @@ async function searchExa(filters, env) {
                     .slice(0, 3)
                 : []
         }));
+}
+
+async function searchExa(filters, env) {
+    const regionalSearches = [
+        "Ahmedabad Gandhinagar Mehsana Patan Banaskantha Sabarkantha Aravalli",
+        "Surat Bharuch Navsari Valsad Tapi Dang",
+        "Vadodara Anand Kheda Panchmahal Dahod Chhota Udepur",
+        "Rajkot Bhavnagar Jamnagar Junagadh Amreli Morbi Porbandar Devbhumi Dwarka Gir Somnath Botad",
+        "Kutch Kachchh Surendranagar Mahisagar"
+    ];
+
+    const queries = filters.district === "Gujarat - All Districts"
+        ? regionalSearches.map(region =>
+            buildSearchQuery({
+                ...filters,
+                district: region
+            })
+        )
+        : [buildSearchQuery(filters)];
+
+    const results = await Promise.allSettled(
+        queries.map(query => searchExaQuery(query, env))
+    );
+
+    const allSources = [];
+    const seenUrls = new Set();
+
+    for (const result of results) {
+        if (result.status !== "fulfilled") {
+            console.error("Regional Exa search failed:", result.reason);
+            continue;
+        }
+
+        for (const source of result.value) {
+            if (seenUrls.has(source.url)) {
+                continue;
+            }
+
+            seenUrls.add(source.url);
+            allSources.push(source);
+        }
+    }
+
+    return allSources.slice(0, 40);
 }
 
 function buildPrompt(filters, sources) {
@@ -284,7 +327,7 @@ STRICT RECRUITMENT VALIDATION RULES:
 18. source_urls must contain only supplied URLs supporting that particular job.
 19. Do not attach unrelated sources to a job.
 20. Avoid duplicate jobs.
-21. Return no more than 12 jobs.
+21. Return no more than 30 relevant jobs. Include as many distinct verified vacancies as the supplied sources support.
 22. For a specific district, prioritize jobs in that district. Clearly identify statewide vacancies.
 23. Match the requested qualification and ITI trade carefully. Do not treat every ITI trade as equivalent.
 24. Write descriptions and summary in Gujarati.
@@ -590,7 +633,7 @@ export default {
             const today = getIndiaDate();
 
             const jobs = rawJobs
-                .slice(0, 12)
+                .slice(0, 30)
                 .map(job => normalizeJob(job, allowedUrls, today))
                 .filter(Boolean);
 

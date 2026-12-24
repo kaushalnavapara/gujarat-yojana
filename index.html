@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#075e46">
+    <meta name="description" content="ગુજરાતની સરકારી યોજનાઓ અને સરકારી તથા ખાનગી નોકરીઓની માહિતી મેળવો.">
+    <title>જન યોજના સહાયક | સરકારી યોજનાઓ અને નોકરીઓ</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="container header-content">
+        <a href="#" class="brand">
+            <div class="brand-icon">જન</div>
+            <div>
+                <h1>જન યોજના સહાયક</h1>
+                <p>યોજનાઓ અને રોજગારની માહિતી, એક જ જગ્યાએ</p>
+            </div>
+        </a>
+        <span class="free-badge">100% મફત</span>
+    </div>
+</header>
+
+<nav class="navigation">
+    <div class="container nav-links">
+        <a href="#finder">સરકારી યોજનાઓ</a>
+        <a href="#jobs">નોકરી અને ભરતી</a>
+    </div>
+</nav>
+
+<main class="container">
+
+<section class="hero">
+    <span class="hero-label">ગુજરાતના નાગરિકો માટે માહિતી સેવા</span>
+    <h2>સરકારી યોજનાઓ અને નોકરીઓ શોધો</h2>
+    <p>તમારા માટે ઉપયોગી યોજનાઓ, નવી ભરતી અને રોજગારની માહિતી મેળવો.</p>
+    <div class="hero-actions">
+        <a href="#finder" class="hero-button">યોજનાઓ શોધો ↓</a>
+        <a href="#jobs" class="hero-button hero-button-secondary">નોકરીઓ શોધો ↓</a>
+    </div>
+</section>
+
+<section id="finder" class="section">
+    <div class="section-heading">
+        <div>
+            <h2>🎯 સરકારી યોજના શોધો</h2>
+            <p>તમારી જરૂરિયાત અને પાત્રતા પ્રમાણે યોજનાઓ શોધો.</p>
+        </div>
+    </div>
+
+    <div class="needs-grid">
+        <button type="button" class="need-card" data-need="farmer">
+            <span>🌾</span><strong>ખેતી માટે સહાય</strong>
+            <small>ખેડૂત અને ખેતી</small>
+        </button>
+        <button type="button" class="need-card" data-need="education">
+            <span>🎓</span><strong>અભ્યાસ માટે</strong>
+            <small>સ્કોલરશિપ અને શિક્ષણ</small>
+        </button>
+        <button type="button" class="need-card" data-need="business">
+            <span>🏪</span><strong>નવો ધંધો</strong>
+            <small>લોન અને વ્યવસાય</small>
+        </button>
+        <button type="button" class="need-card" data-need="employment">
+            <span>💼</span><strong>રોજગાર માટે</strong>
+            <small>કૌશલ્ય અને સ્વરોજગાર</small>
+        </button>
+        <button type="button" class="need-card" data-need="women">
+            <span>👩</span><strong>મહિલા સહાય</strong>
+            <small>મહિલાઓ માટેની યોજનાઓ</small>
+        </button>
+        <button type="button" class="need-card" data-need="family">
+            <span>🏠</span><strong>પરિવાર માટે</strong>
+            <small>ઘર અને પરિવારની સહાય</small>
+        </button>
+    </div>
+
+    <div class="filter-card">
+        <h3>તમારી માહિતી</h3>
+        <p class="muted">આ માહિતી ફક્ત આ પેજ પર યોજના ફિલ્ટર કરવા વપરાય છે. તે સેવ થતી નથી.</p>
+
+        <form id="filterForm">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="age">ઉંમર</label>
+                    <input type="number" id="age" min="1" max="120" placeholder="ઉંમર">
+                </div>
+
+                <div class="form-group">
+                    <label for="income">વાર્ષિક પરિવારની આવક</label>
+                    <select id="income">
+                        <option value="">પસંદ કરો</option>
+                        <option value="100000">₹1 લાખ સુધી</option>
+                        <option value="200000">₹1 થી 2 લાખ</option>
+                        <option value="300000">₹2 થી 3 લાખ</option>
+                        <option value="500000">₹3 થી 5 લાખ</option>
+                        <option value="1000000">₹5 લાખથી વધુ</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="gender">લિંગ</label>
+                    <select id="gender">
+                        <option value="">પસંદ કરો</option>
+                        <option value="male">પુરુષ</option>
+                        <option value="female">મહિલા</option>
+                        <option value="other">અન્ય</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">કેટેગરી</label>
+                    <select id="category">
+                        <option value="">પસંદ કરો</option>
+                        <option value="general">General</option>
+                        <option value="obc">OBC</option>
+                        <option value="sc">SC</option>
+                        <option value="st">ST</option>
+                        <option value="ews">EWS</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="occupation">વ્યવસાય</label>
+                    <select id="occupation">
+                        <option value="">પસંદ કરો</option>
+                        <option value="farmer">ખેડૂત</option>
+                        <option value="student">વિદ્યાર્થી</option>
+                        <option value="business">ધંધાર્થી</option>
+                        <option value="worker">મજૂર / કારીગર</option>
+                        <option value="employee">નોકરીયાત</option>
+                        <option value="unemployed">બેરોજગાર</option>
+                        <option value="other">અન્ય</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="state">રાજ્ય</label>
+                    <select id="state">
+                        <option value="Gujarat">ગુજરાત</option>
+                        <option value="all">અન્ય રાજ્ય</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">યોજનાઓ શોધો →</button>
+                <button type="reset" class="btn-reset">રીસેટ</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="results-heading">
+        <h3 id="resultsTitle">ઉપલબ્ધ યોજનાઓ</h3>
+        <span id="resultCount" class="count-badge">0 યોજનાઓ</span>
+    </div>
+
+    <div id="results" class="results-grid">
+        <div class="empty-state">
+            <span>🔎</span>
+            <h3>યોજનાઓ અહીં દેખાશે</h3>
+            <p>તમારી જરૂરિયાત પસંદ કરો અથવા માહિતી ભરીને શોધો.</p>
+        </div>
+    </div>
+</section>
+
+<section id="jobs" class="section">
+    <div class="section-heading">
+        <div>
+            <h2>💼 ગુજરાતમાં નોકરી અને નવી ભરતી</h2>
+            <p>Live Search દ્વારા સરકારી અને ખાનગી નોકરીઓની માહિતી શોધો.</p>
+        </div>
+        <span class="live-badge">● LIVE SEARCH</span>
+    </div>
+
+    <div class="filter-card job-filter-card">
+        <form id="jobSearchForm">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="jobDistrict">શહેર / જિલ્લો</label>
+                    <select id="jobDistrict">
+                        <option value="Gujarat - All Districts">સમગ્ર ગુજરાત</option>
+                        <option>Ahmedabad</option>
+                        <option>Amreli</option>
+                        <option>Anand</option>
+                        <option>Aravalli</option>
+                        <option>Banaskantha</option>
+                        <option>Bharuch</option>
+                        <option>Bhavnagar</option>
+                        <option>Botad</option>
+                        <option>Chhota Udepur</option>
+                        <option>Dahod</option>
+                        <option>Dang</option>
+                        <option>Devbhoomi Dwarka</option>
+                        <option>Gandhinagar</option>
+                        <option>Gir Somnath</option>
+                        <option>Jamnagar</option>
+                        <option>Junagadh</option>
+                        <option>Kheda</option>
+                        <option>Kutch</option>
+                        <option>Mahisagar</option>
+                        <option>Mehsana</option>
+                        <option>Morbi</option>
+                        <option>Narmada</option>
+                        <option>Navsari</option>
+                        <option>Panchmahal</option>
+                        <option>Patan</option>
+                        <option>Porbandar</option>
+                        <option>Rajkot</option>
+                        <option>Sabarkantha</option>
+                        <option>Surat</option>
+                        <option>Surendranagar</option>
+                        <option>Tapi</option>
+                        <option>Vadodara</option>
+                        <option>Valsad</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="jobQualification">લાયકાત</label>
+                    <select id="jobQualification">
+                        <option value="Any qualification">કોઈપણ લાયકાત</option>
+                        <option>5th Pass</option>
+                        <option>8th Pass</option>
+                        <option>10th Pass</option>
+                        <option>12th Pass</option>
+                        <option>ITI</option>
+                        <option>Diploma</option>
+                        <option>Graduate</option>
+                        <option>Post Graduate</option>
+                        <option>B.E. / B.Tech</option>
+                        <option>B.Com</option>
+                        <option>B.Sc</option>
+                        <option>B.A.</option>
+                        <option>MBA</option>
+                        <option>MCA</option>
+                        <option>Experienced Professional</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="jobSector">નોકરીનો પ્રકાર</label>
+                    <select id="jobSector">
+                        <option value="both">સરકારી + ખાનગી</option>
+                        <option value="government">ફક્ત સરકારી</option>
+                        <option value="private">ફક્ત ખાનગી</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="jobKeyword">નોકરી / ક્ષેત્ર</label>
+                    <input type="text" id="jobKeyword" maxlength="100"
+                        placeholder="જેમ કે Teacher, Clerk, Engineer">
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-primary" id="jobSearchButton">
+                    🔍 નોકરીઓ શોધો
+                </button>
+                <button type="reset" class="btn-reset">રીસેટ</button>
+            </div>
+        </form>
+    </div>
+
+    <div id="jobStatus" class="job-status" aria-live="polite">
+        શહેર, લાયકાત અને નોકરીનો પ્રકાર પસંદ કરીને Live Search કરો.
+    </div>
+
+    <div class="results-heading">
+        <h3 id="jobResultsTitle">નવી નોકરીઓ અને ભરતી</h3>
+        <span id="jobResultCount" class="count-badge">0 નોકરીઓ</span>
+    </div>
+
+    <div id="jobResults" class="results-grid">
+        <div class="empty-state">
+            <span>💼</span>
+            <h3>નોકરીની માહિતી અહીં દેખાશે</h3>
+            <p>Live Search કરવા ઉપરની વિગતો પસંદ કરો.</p>
+        </div>
+    </div>
+
+    <div class="notice">
+        <strong>મહત્ત્વપૂર્ણ:</strong>
+        ભરતીની તારીખો અને લાયકાત બદલાઈ શકે છે. અરજી કરતાં પહેલાં સત્તાવાર ભરતીની જાહેરાત તપાસો.
+        આ વેબસાઇટ નોકરી આપતી સંસ્થા નથી અને કોઈ ભરતીની ગેરંટી આપતી નથી.
+    </div>
+</section>
+
+<section class="privacy-note">
+    <h3>🔒 તમારી ગોપનીયતા</h3>
+    <p>
+        આ વેબસાઇટ પર કોઈ એકાઉન્ટ, LocalStorage, Database અથવા Application Tracker નથી.
+        યોજના ફિલ્ટરની માહિતી તમારા બ્રાઉઝરમાં જ વપરાય છે.
+        નોકરી શોધતી વખતે પસંદ કરેલી શોધની વિગતો જવાબ મેળવવા Gemini API મારફતે મોકલાય છે.
+        આ વેબસાઇટ તે વિગતો સેવ કરતી નથી.
+    </p>
+</section>
+
+</main>
+
+<footer>
+    <h3>જન યોજના સહાયક</h3>
+    <p>સરકારી યોજનાઓ અને રોજગારની માહિતી દરેક નાગરિક સુધી પહોંચાડવાનો પ્રયાસ.</p>
+    <p>© 2026 જન યોજના સહાયક</p>
+</footer>
+
+<script src="js/filter.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+name = "gujarat-yojana-api"
+main = "src.js"
+compatibility_date = "2026-12-24"
+
+[vars]
+GEMINI_MODEL = "gemini-3.5-flash-lite"
+
+[observability]
+enabled = false
